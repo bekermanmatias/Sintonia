@@ -1,0 +1,141 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #000;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+#menu {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+#menuTab {
+  pointer-events: auto;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font-size: 14px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+#menuPanel {
+  pointer-events: auto;
+  margin-top: 10px;
+  width: min(520px, calc(100vw - 24px));
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: max-height 220ms ease, opacity 220ms ease, transform 220ms ease;
+
+  /* Evita que “pegue” al layout cuando está minimizado */
+  will-change: max-height, opacity, transform;
+}
+
+#menu.expanded #menuPanel {
+  max-height: 320px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#micLabel {
+  display: block;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+#micSelect {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(20, 20, 20, 0.6);
+  color: #fff;
+}
+
+#styleLabel {
+  display: block;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  margin: 10px 0 6px;
+}
+
+#styleRow {
+  margin-bottom: 8px;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+}
+
+#styleSelect {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(20, 20, 20, 0.6);
+  color: #fff;
+}
+
+#controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#startBtn,
+#stopBtn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  flex: 1;
+  background: rgba(20, 20, 20, 0.75);
+}
+
+#startBtn:disabled,
+#stopBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#status {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  max-width: 420px;
+  line-height: 1.35;
+}
+
+#c {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sintonía</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="c" aria-label="Visualización de audio"></canvas>
+
+    <div id="menu">
+      <button id="menuTab" type="button" aria-expanded="false" aria-controls="menuPanel">
+        Sintonia
+      </button>
+
+      <div id="menuPanel" aria-hidden="true">
+        <label id="micLabel" for="micSelect">Micrófono</label>
+        <select id="micSelect" aria-label="Seleccionar micrófono"></select>
+
+        <label id="styleLabel" for="styleSelect">Estilo</label>
+        <div id="styleRow">
+          <label class="checkRow" for="autoToggle">
+            <input id="autoToggle" type="checkbox" checked />
+            Auto detectar
+          </label>
+        </div>
+
+        <select id="styleSelect" aria-label="Estilo manual">
+          <option value="tech">Tech</option>
+          <option value="electronica">Electrónica</option>
+          <option value="chill">Chill</option>
+          <option value="dreams">Dreams</option>
+          <option value="hiphop">Hip-Hop</option>
+          <option value="ambient">Ambient</option>
+        </select>
+
+        <div id="controls">
+          <button id="startBtn" type="button">Iniciar</button>
+          <button id="stopBtn" type="button" disabled>Detener</button>
+        </div>
+
+        <div id="status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
